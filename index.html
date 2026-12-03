@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos del Servicio — SafePDF</title>
+  <meta name="description" content="Términos del Servicio de SafePDF (com.templyon.safepdf) — Kit Forense PDF Offline 100% On-Device por Templyon Dev." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c30;
+      --surface-elevated: #18253e;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --mint: #22d39a;
+      --mint-soft: rgba(34, 211, 154, 0.14);
+      --mint-border: rgba(34, 211, 154, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(34, 211, 154, 0.14), transparent 60%),
+        radial-gradient(700px 420px at 90% 5%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 18px 64px; }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(24, 37, 62, 0.92), rgba(14, 23, 40, 0.95));
+      border: 1px solid var(--mint-border);
+      border-radius: 26px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      margin-bottom: 18px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 16px; }
+
+    .brand-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 17px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-title span { color: var(--mint); }
+    .brand-sub { color: var(--text-muted); font-size: 0.94rem; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
+      background: var(--mint-soft); color: var(--mint);
+      border: 1px solid var(--mint-border);
+    }
+
+    .lang-toggle {
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+    }
+
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-weight: 700; font-size: 0.8rem; padding: 6px 12px;
+      border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+
+    .lang-btn.active { background: var(--mint); color: #052e16; }
+
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-size: 0.84rem; color: var(--text-muted);
+      margin-bottom: 24px; padding: 0 6px;
+    }
+
+    .meta-bar strong { color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--mint-soft); color: var(--mint);
+      border: 1px solid var(--mint-border);
+      font-size: 0.84rem; font-weight: 800; flex-shrink: 0;
+    }
+
+    .card p { color: var(--text-muted); margin-bottom: 10px; font-size: 0.95rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; }
+    .card li { margin-bottom: 8px; }
+    .card li:last-child { margin-bottom: 0; }
+    .card strong { color: var(--text); }
+
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: var(--mint);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-icon">PDF</div>
+        <div>
+          <div class="brand-title">Safe<span>PDF</span></div>
+          <div class="brand-sub" data-es="Términos del Servicio — Kit Forense PDF Offline" data-en="Terms of Service — Offline Forensic PDF Kit">
+            Términos del Servicio — Kit Forense PDF Offline
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill" data-es="100% On-Device" data-en="100% On-Device">100% On-Device</span>
+        <div class="lang-toggle">
+          <button id="btn-es" class="lang-btn active" onclick="setLang('es')">ES</button>
+          <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="meta-bar">
+      <div><strong data-es="Última actualización:" data-en="Last updated:">Última actualización:</strong> 3 de diciembre de 2026</div>
+      <div><strong data-es="Responsable:" data-en="Developer:">Responsable:</strong> Templyon Dev</div>
+      <div><strong data-es="Contacto:" data-en="Contact:">Contacto:</strong> <a href="mailto:Lyontemplates@gmail.com" style="color: var(--mint);">Lyontemplates@gmail.com</a></div>
+      <div><strong data-es="Paquete:" data-en="Package:">Paquete:</strong> <code>com.templyon.safepdf</code></div>
+    </div>
+
+    <!-- ESPAÑOL -->
+    <main id="content-es">
+      <article class="card">
+        <h2><span class="num-badge">1</span> Aceptación y Objeto del Servicio</h2>
+        <p>Al descargar, instalar o utilizar <strong>SafePDF</strong> (<code>com.templyon.safepdf</code>), aceptas estos Términos del Servicio. Si no estás de acuerdo con ellos, no utilices la aplicación.</p>
+        <p>SafePDF es una herramienta de productividad y edición documental que funciona <strong>100 % en local (On-Device)</strong> para visualizar, unir, dividir, comprimir, firmar, aplicar OCR y censurar documentos PDF y formatos compatibles.</p>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">2</span> Uso Permitido y Responsabilidad sobre Documentos</h2>
+        <ul>
+          <li><strong>Propiedad de tus archivos:</strong> Conservas todos los derechos sobre los documentos que abras, edites o exportes con SafePDF.</li>
+          <li><strong>Uso lícito:</strong> Te comprometes a utilizar la aplicación conforme a la ley vigente y sin vulnerar derechos de autor, privacidad o propiedad intelectual de terceros.</li>
+          <li><strong>Copias de seguridad:</strong> Aunque SafePDF procesa los archivos de forma segura, eres responsable de mantener copias de seguridad de tus documentos importantes antes de modificarlos, comprimirlos o aplicar censura forense irreversible.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">3</span> Planes, Compras Integradas y Suscripciones</h2>
+        <ul>
+          <li><strong>Plan Gratuito (<code>FREE</code>):</strong> Acceso gratuito sostenido mediante publicidad de Google AdMob (con gestión de consentimiento UMP cuando corresponda).</li>
+          <li><strong>Suscripción Mensual y Plan Vitalicio (<code>LIFETIME_OWNER</code>):</strong> Los pagos, renovaciones automáticas, cancelaciones y reembolsos se gestionan exclusivamente a través de <strong>Google Play Billing</strong> conforme a las condiciones de Google Play.</li>
+          <li>Puedes cancelar una suscripción en cualquier momento desde tu cuenta de Google Play Store antes de la fecha de renovación.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">4</span> Propiedad Intelectual y Limitación de Responsabilidad</h2>
+        <ul>
+          <li><strong>Propiedad intelectual:</strong> El código, diseño, marca, iconos y recursos de SafePDF pertenecen a <strong>Templyon Dev</strong>.</li>
+          <li><strong>Disponibilidad «tal cual»:</strong> La aplicación se ofrece «tal cual» y «según disponibilidad». En la máxima medida permitida por la ley aplicable, Templyon Dev no será responsable de daños indirectos, pérdida de datos o interrupciones derivadas del uso de la aplicación o de cambios en el sistema operativo Android.</li>
+          <li><strong>Contacto:</strong> Para cualquier consulta legal o de soporte, escribe a <a href="mailto:Lyontemplates@gmail.com" style="color: var(--mint);">Lyontemplates@gmail.com</a>.</li>
+        </ul>
+      </article>
+    </main>
+
+    <!-- ENGLISH -->
+    <main id="content-en" class="hidden">
+      <article class="card">
+        <h2><span class="num-badge">1</span> Acceptance &amp; Scope</h2>
+        <p>By downloading, installing, or using <strong>SafePDF</strong> (<code>com.templyon.safepdf</code>), you agree to these Terms of Service. If you do not agree, please do not use the application.</p>
+        <p>SafePDF is a <strong>100% On-Device</strong> document productivity tool for viewing, merging, splitting, compressing, signing, OCR processing, and forensically redacting PDFs and supported document formats.</p>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">2</span> Permitted Use &amp; Document Responsibility</h2>
+        <ul>
+          <li><strong>Your files:</strong> You retain full ownership of all documents you open, edit, or export using SafePDF.</li>
+          <li><strong>Lawful use:</strong> You agree to use the app in compliance with applicable laws and without infringing third-party copyrights or privacy rights.</li>
+          <li><strong>Backups:</strong> You are responsible for keeping backups of important documents prior to modifying, compressing, or applying irreversible forensic redaction.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">3</span> Plans, In-App Purchases &amp; Subscriptions</h2>
+        <ul>
+          <li><strong>Free Plan (<code>FREE</code>):</strong> Free access supported by Google AdMob advertising (with UMP consent management where applicable).</li>
+          <li><strong>Monthly Subscription &amp; Lifetime Owner (<code>LIFETIME_OWNER</code>):</strong> All payments, auto-renewals, cancellations, and refunds are processed exclusively through <strong>Google Play Billing</strong> under Google Play terms.</li>
+          <li>You may cancel a subscription anytime from your Google Play Store account before the renewal date.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">4</span> Intellectual Property &amp; Limitation of Liability</h2>
+        <ul>
+          <li><strong>Intellectual property:</strong> SafePDF's source code, design, brand, and assets belong to <strong>Templyon Dev</strong>.</li>
+          <li><strong>As-is basis:</strong> The app is provided "as is" and "as available". To the maximum extent permitted by applicable law, Templyon Dev is not liable for indirect damages or data loss arising from use of the app.</li>
+          <li><strong>Contact:</strong> For legal or support inquiries, contact <a href="mailto:Lyontemplates@gmail.com" style="color: var(--mint);">Lyontemplates@gmail.com</a>.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="footer">
+      © 2026 Templyon Dev • SafePDF (<code>com.templyon.safepdf</code>)
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const esMain = document.getElementById('content-es');
+      const enMain = document.getElementById('content-en');
+      const btnEs = document.getElementById('btn-es');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'en') {
+        esMain.classList.add('hidden');
+        enMain.classList.remove('hidden');
+        btnEn.classList.add('active');
+        btnEs.classList.remove('active');
+        document.documentElement.lang = 'en';
+      } else {
+        enMain.classList.add('hidden');
+        esMain.classList.remove('hidden');
+        btnEs.classList.add('active');
+        btnEn.classList.remove('active');
+        document.documentElement.lang = 'es';
+      }
+
+      document.querySelectorAll('[data-es]').forEach(el => {
+        el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+      });
+    }
+  </script>
+</body>
+</html>
